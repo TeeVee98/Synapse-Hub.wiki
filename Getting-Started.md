@@ -32,6 +32,16 @@ npx @teevee98/synapse-hub doctor
 | **Tech Lead / DevOps** | [11 Cổng chất lượng](Quality-Gates) → [GitHub Actions & CI](CI) | `npx @teevee98/synapse-hub init --profile standard --ci none --yes` |
 | **Dùng AI IDE hằng ngày** | [Kết nối 6 AI IDE & MCP](AI-Setup) → [7 Quy trình Agent](Workflows) | `npx @teevee98/synapse-hub setup --target . --dry-run` |
 
+### Dùng 1 chạm trong VS Code / Cursor (không cần gõ lệnh)
+
+Nếu bạn là Manual QC hoặc thích thao tác trực quan, cài tiện ích **[Synapse Hub - Enterprise AI QA Sentinel](https://marketplace.visualstudio.com/items?itemName=Teevee98.synapse-hub-vscode)** trên VS Code Marketplace, sau đó mở biểu tượng chiếc khiên **Synapse Hub** ở thanh bên trái (`QA Sentinel Toolkit`) hoặc nhấn `Ctrl+Shift+P` (`Cmd+Shift+P` trên macOS) và tìm:
+
+- `Synapse Hub: Run Meta Infer AST Linter` — quét test xanh giả và gạch chân vị trí lỗi ngay trong editor.
+- `Synapse Hub: Run 11 Quality Gates DoD Verification` — chạy bộ cổng kiểm định DoD cho toàn dự án.
+- `Synapse Hub: Export Test Cases to Excel` — xuất mẫu Excel 12 cột hoặc chuyển bảng Markdown sang `.xlsx`.
+- `Synapse Hub: Set Up Project and CI` — khởi tạo `.synapse.json` và cấu hình CI ngay trong giao diện.
+- `Synapse Hub: Run Environment Doctor & Diagnostics` — kiểm tra Node.js, Python và PATH chỉ với 1 lần bấm.
+
 ### Cập nhật và gỡ bỏ an toàn
 
 - **Cập nhật:** Nâng cấp theo kênh đã cài (ví dụ `npm update @teevee98/synapse-hub`), sau đó chạy `npx @teevee98/synapse-hub setup --target . --dry-run` để kiểm tra khác biệt cấu hình AI.

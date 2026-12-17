@@ -69,4 +69,4 @@ npx @teevee98/synapse-hub setup --target . --uninstall --dry-run
 
 ---
 
-← [11 Cổng chất lượng](Quality-Gates) · Đọc tiếp → [7 Quy trình Agent](Workflows)
+← [Cấu hình dự án](Configuration) · Đọc tiếp → [7 Quy trình Agent](Workflows)

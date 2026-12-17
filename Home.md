@@ -4,6 +4,10 @@ Synapse Hub biến yêu cầu nghiệp vụ thành bộ kiểm thử có bằng 
 
 **[Thử trên trình duyệt](https://teevee98.github.io/Synapse-Hub/vi/#interactive-playground)** · [Cài đặt](Getting-Started) · [Ví dụ Playwright](https://github.com/TeeVee98/Synapse-Hub/blob/main/README.md#demo) · [English Overview](Home-EN)
 
+![Minh họa quy trình phát hiện lỗi và sửa test](https://raw.githubusercontent.com/TeeVee98/Synapse-Hub/main/docs/diagrams/synapse-demo.vi.webp)
+
+*Quy trình thực tế từ pull request đến VS Code — [Mở ảnh kích thước đầy đủ](https://github.com/TeeVee98/Synapse-Hub/blob/main/docs/diagrams/synapse-demo.vi.webp).*
+
 ```mermaid
 flowchart LR
   A[Yêu cầu / Mã test] --> B[Trợ lý AI & 51 Kỹ năng]
@@ -20,6 +24,7 @@ flowchart LR
 | Viết ca kiểm thử từ yêu cầu | **[Manual QA & Excel](Manual-QA)** | Tách điều kiện biên, xuất Excel 12 cột và nối sang `scaffold-tc` |
 | Bắt test "xanh giả" & giữ Clean POM | **[Automation & Clean POM](Automation)** | Quét `lint`, tách Page Object và thử test hai chiều |
 | Hiểu `PASS`, `SKIPPED` và 3 profile | **[11 Cổng chất lượng](Quality-Gates)** | Chọn `starter` / `standard` / `enterprise` và sửa từng cổng |
+| Tùy biến `.synapse.json` & SLA cho đội | **[Cấu hình dự án](Configuration)** | Loại trừ legacy, thêm helper assert, mẫu Excel và ngưỡng SLA |
 | Gắn kỹ năng vào 6 AI IDE & MCP | **[Kết nối 6 AI IDE & MCP](AI-Setup)** | Cấu hình cục bộ an toàn với `--dry-run` và kết nối MCP |
 | Chọn đúng lệnh `/manual` → `/ship` | **[7 Quy trình Agent](Workflows)** | Bảng chọn quy trình, prompt mẫu và cách kiểm chứng |
 | Kiểm tra tự động trên pull request | **[GitHub Actions & CI](CI)** | Workflow chạy `verify`, PR comment và SARIF Code Scanning |

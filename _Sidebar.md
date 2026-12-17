@@ -9,6 +9,7 @@
 - [Manual QA & Excel](Manual-QA)
 - [Automation & Clean POM](Automation)
 - [11 Cổng chất lượng](Quality-Gates)
+- [Cấu hình dự án](Configuration)
 
 **Trợ lý AI & Quy trình**
 

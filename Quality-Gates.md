@@ -45,4 +45,4 @@ npx @teevee98/synapse-hub verify . --config .synapse.json
 
 ---
 
-← [Automation & Clean POM](Automation) · Đọc tiếp → [Kết nối 6 AI IDE & MCP](AI-Setup)
+← [Automation & Clean POM](Automation) · Đọc tiếp → [Cấu hình dự án](Configuration)

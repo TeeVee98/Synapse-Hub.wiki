@@ -6,6 +6,8 @@
 
 **[Interactive Playground](https://teevee98.github.io/Synapse-Hub/#interactive-playground)** · [Full English README](https://github.com/TeeVee98/Synapse-Hub/blob/main/README.en.md) · [Vietnamese Wiki](Home)
 
+![Animated walkthrough of catching and fixing a fake-pass test](https://raw.githubusercontent.com/TeeVee98/Synapse-Hub/main/docs/diagrams/synapse-demo.webp)
+
 ### Essential Commands (Node.js 18+ or Python 3.10+)
 
 ```bash

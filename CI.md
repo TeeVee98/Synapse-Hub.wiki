@@ -58,14 +58,41 @@ Và bật các tham số tương ứng trong bước Action:
           upload-sarif: 'true'
 ```
 
-### 4 · Chọn chiến lược chạy: PR hằng ngày vs Trước phát hành
+### 4 · Tích hợp GitLab CI & Jenkins
+
+Nếu nhóm dùng **GitLab CI** (`.gitlab-ci.yml`):
+
+```yaml
+synapse-qa-gate:
+  stage: test
+  image: node:20-bookworm
+  before_script:
+    - apt-get update && apt-get install -y python3 python3-pip
+  script:
+    - npx --yes @teevee98/synapse-hub verify . --config .synapse.json
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+```
+
+Nếu nhóm dùng **Jenkins Declarative Pipeline** (`Jenkinsfile`, yêu cầu agent có Node.js 18+ và Python 3.10+):
+
+```groovy
+stage('Synapse QA Gate') {
+    steps {
+        sh 'npx --yes @teevee98/synapse-hub verify . --config .synapse.json'
+    }
+}
+```
+
+### 5 · Chọn chiến lược chạy: PR hằng ngày vs Trước phát hành
 
 | Bối cảnh | Profile & tham số gợi ý | Mục tiêu |
 | :--- | :--- | :--- |
 | **Mỗi Pull Request** | `standard` + `changed-only: 'true'` | Nhanh, chặn ngay test xanh giả, vi phạm Clean POM, bí mật và file rác |
 | **Trước release / Nightly** | `enterprise` + `test-cmd: 'npx playwright test'` (hoặc `pytest`) | Bật đủ 11 cổng, chạy live mutation Gate 8 và kiểm tra SLA tải Gate 10 |
 
-### 5 · Đọc và đối chiếu kết quả trên Pull Request
+### 6 · Đọc và đối chiếu kết quả trên Pull Request
 
 Mở **Checks → Synapse QA** và đối chiếu tên các cổng đã chạy với kết quả cục bộ. Nếu có sai lệch, kiểm tra cùng lúc 3 yếu tố: phiên bản tag Synapse Hub, thư mục làm việc và nội dung `.synapse.json` tại cùng commit. Luôn giữ bước chạy bộ test thật của dự án trong CI để xác nhận hành vi ứng dụng.
 
