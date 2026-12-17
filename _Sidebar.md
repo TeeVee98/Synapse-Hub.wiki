@@ -1,17 +1,26 @@
-### [🧠 Synapse Hub](https://github.com/TeeVee98/Synapse-Hub/wiki)
+### [🧠 Synapse Hub](Home)
 
-**Thực hành**
+**Bắt đầu**
 
-- [Manual QA](https://github.com/TeeVee98/Synapse-Hub/wiki/Manual-QA)
-- [Automation](https://github.com/TeeVee98/Synapse-Hub/wiki/Automation)
+- [Cài đặt & Lộ trình](Getting-Started)
 
-**Tích hợp**
+**Thực hành QA**
 
-- [Trợ lý AI](https://github.com/TeeVee98/Synapse-Hub/wiki/AI-Setup)
-- [GitHub Actions](https://github.com/TeeVee98/Synapse-Hub/wiki/CI)
+- [Manual QA & Excel](Manual-QA)
+- [Automation & Clean POM](Automation)
+- [11 Cổng chất lượng](Quality-Gates)
+
+**Trợ lý AI & Quy trình**
+
+- [Kết nối 6 AI IDE & MCP](AI-Setup)
+- [7 Quy trình Agent](Workflows)
+
+**CI/CD & Vận hành**
+
+- [GitHub Actions & CI](CI)
+- [Gỡ lỗi & FAQ](Troubleshooting)
 
 **Tra cứu**
 
-- [Gỡ lỗi](https://github.com/TeeVee98/Synapse-Hub/wiki/Troubleshooting)
-- [Kỹ năng và lệnh](https://teevee98.github.io/Synapse-Hub/vi/#interactive-playground)
-- [English guide](https://github.com/TeeVee98/Synapse-Hub/blob/main/README.en.md)
+- [Kỹ năng & Playground](https://teevee98.github.io/Synapse-Hub/vi/#interactive-playground)
+- [English Overview](Home-EN)

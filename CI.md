@@ -1,24 +1,21 @@
-[Sổ tay QA](https://github.com/TeeVee98/Synapse-Hub/wiki)  /  GitHub Actions
+[Sổ tay QA](Home) / GitHub Actions & CI
 
-## Dùng cùng quy tắc ở máy cá nhân và trên pull request
+## Dùng cùng một bộ quy tắc ở máy cá nhân và trên pull request
 
-### Chạy cục bộ trước
+### 1 · Chạy cục bộ trước khi đưa lên CI
 
-Với dự án chưa có `.synapse.json`, tạo cấu hình một lần từ thư mục gốc. Nếu đã có tệp này, chuyển thẳng đến bước kiểm tra.
+Với dự án chưa có `.synapse.json`, tạo cấu hình một lần từ thư mục gốc rồi kiểm chứng ngay tại máy:
 
 ```bash
 npx @teevee98/synapse-hub init --profile standard --ci none --yes
-```
-
-```bash
 npx @teevee98/synapse-hub verify . --config .synapse.json
 ```
 
-Đọc từng dòng kết quả. `SKIPPED` nghĩa là bước đó chưa chạy. Kiểm tra phạm vi và điều kiện của bước trước khi dùng báo cáo để duyệt thay đổi.
+Đọc kỹ từng dòng trạng thái. `SKIPPED` nghĩa là cổng đó chưa chạy — xem bảng [11 Cổng chất lượng](Quality-Gates) để biết phạm vi từng profile trước khi dùng báo cáo làm điều kiện duyệt PR.
 
-### Thêm vào GitHub Actions
+### 2 · Tích hợp cơ bản trên GitHub Actions
 
-Đưa `.synapse.json` vào Git. Ví dụ dưới đây dùng phiên bản cố định [v5.9.3](https://github.com/TeeVee98/Synapse-Hub/releases/tag/v5.9.3). Lưu thành `.github/workflows/synapse.yml` nếu dự án chưa có quy trình tương đương.
+Commit `.synapse.json` vào Git và tạo `.github/workflows/synapse.yml`. Ví dụ dưới đây ghim phiên bản [v5.9.3](https://github.com/TeeVee98/Synapse-Hub/releases/tag/v5.9.3) để đảm bảo ổn định — **hãy thay bằng tag mới nhất tại [Releases](https://github.com/TeeVee98/Synapse-Hub/releases)** khi nâng cấp:
 
 ```yaml
 name: Synapse QA
@@ -38,12 +35,42 @@ jobs:
           upload-sarif: 'false'
 ```
 
-### Đọc kết quả trên pull request
+### 3 · Bật bình luận PR và SARIF Code Scanning (tùy chọn)
 
-Mở **Checks → Synapse QA** và đối chiếu tên các bước đã chạy với kết quả cục bộ. Nếu khác nhau, so sánh phiên bản Hub, thư mục làm việc và nội dung cấu hình tại cùng commit. Giữ bước chạy bộ test của dự án trong CI để kiểm chứng hành vi thực tế.
+Khi muốn tự động bình luận tóm tắt lên Pull Request và đẩy cảnh báo lên tab **Security → Code Scanning**, cấp thêm quyền `pull-requests: write` và `security-events: write`:
 
-[Tài liệu CI/CD](https://github.com/TeeVee98/Synapse-Hub/blob/main/docs/guides/CI_CD_INTEGRATION.md) · [Tham số của Action](https://github.com/TeeVee98/Synapse-Hub/blob/v5.9.3/action.yml)
+```yaml
+permissions:
+  contents: read
+  pull-requests: write
+  security-events: write
+```
+
+Và bật các tham số tương ứng trong bước Action:
+
+```yaml
+      - uses: TeeVee98/Synapse-Hub@v5.9.3
+        with:
+          mode: target
+          config: .synapse.json
+          format: sarif
+          pr-comment: 'true'
+          upload-sarif: 'true'
+```
+
+### 4 · Chọn chiến lược chạy: PR hằng ngày vs Trước phát hành
+
+| Bối cảnh | Profile & tham số gợi ý | Mục tiêu |
+| :--- | :--- | :--- |
+| **Mỗi Pull Request** | `standard` + `changed-only: 'true'` | Nhanh, chặn ngay test xanh giả, vi phạm Clean POM, bí mật và file rác |
+| **Trước release / Nightly** | `enterprise` + `test-cmd: 'npx playwright test'` (hoặc `pytest`) | Bật đủ 11 cổng, chạy live mutation Gate 8 và kiểm tra SLA tải Gate 10 |
+
+### 5 · Đọc và đối chiếu kết quả trên Pull Request
+
+Mở **Checks → Synapse QA** và đối chiếu tên các cổng đã chạy với kết quả cục bộ. Nếu có sai lệch, kiểm tra cùng lúc 3 yếu tố: phiên bản tag Synapse Hub, thư mục làm việc và nội dung `.synapse.json` tại cùng commit. Luôn giữ bước chạy bộ test thật của dự án trong CI để xác nhận hành vi ứng dụng.
+
+[Hướng dẫn CI/CD chi tiết](https://github.com/TeeVee98/Synapse-Hub/blob/main/docs/guides/CI_CD_INTEGRATION.md) · [Tham số Action (`action.yml`)](https://github.com/TeeVee98/Synapse-Hub/blob/main/action.yml)
 
 ---
 
-Đọc tiếp → [Gỡ lỗi](https://github.com/TeeVee98/Synapse-Hub/wiki/Troubleshooting)
+← [7 Quy trình Agent](Workflows) · Đọc tiếp → [Gỡ lỗi & FAQ](Troubleshooting)
