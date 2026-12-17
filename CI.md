@@ -15,7 +15,7 @@ npx @teevee98/synapse-hub verify . --config .synapse.json
 
 ### 2 · Tích hợp cơ bản trên GitHub Actions
 
-Commit `.synapse.json` vào Git và tạo `.github/workflows/synapse.yml`. Ví dụ dưới đây ghim phiên bản [v5.9.4](https://github.com/TeeVee98/Synapse-Hub/releases/tag/v5.9.4) để đảm bảo ổn định — **hãy thay bằng tag mới nhất tại [Releases](https://github.com/TeeVee98/Synapse-Hub/releases)** khi nâng cấp:
+Commit `.synapse.json` vào Git và tạo `.github/workflows/synapse.yml`. Ví dụ dưới đây ghim phiên bản [v5.9.5](https://github.com/TeeVee98/Synapse-Hub/releases/tag/v5.9.5) để đảm bảo ổn định — **hãy thay bằng tag mới nhất tại [Releases](https://github.com/TeeVee98/Synapse-Hub/releases)** khi nâng cấp:
 
 ```yaml
 name: Synapse QA
@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: TeeVee98/Synapse-Hub@v5.9.4
+      - uses: TeeVee98/Synapse-Hub@v5.9.5
         with:
           mode: target
           config: .synapse.json
@@ -49,7 +49,7 @@ permissions:
 Và bật các tham số tương ứng trong bước Action:
 
 ```yaml
-      - uses: TeeVee98/Synapse-Hub@v5.9.4
+      - uses: TeeVee98/Synapse-Hub@v5.9.5
         with:
           mode: target
           config: .synapse.json
